@@ -19,4 +19,10 @@ if (ComputerChoice < 0) {
     computerPlay = "Scissors";
 }
 
-console.log(computerPlay);
+function getHumanChoice() {
+    let humanPlay = window.prompt("Write your play: Rock, Paper or Scissors", "");
+    return humanPlay.toLowerCase();
+}
+
+let humanPlay = getHumanChoice();
+
