@@ -12,11 +12,11 @@ const ComputerChoice = getComputerChoice(min, max);
 let computerPlay;
 
 if (ComputerChoice < 0) {
-    computerPlay = "Rock";
+    computerPlay = "rock";
 } else if (ComputerChoice === 0) {
-    computerPlay = "Paper";
+    computerPlay = "paper";
 } else {
-    computerPlay = "Scissors";
+    computerPlay = "scissors";
 }
 
 function getHumanChoice() {
@@ -26,3 +26,22 @@ function getHumanChoice() {
 
 let humanPlay = getHumanChoice();
 
+let humanScore = 0;
+let computerScore = 0;
+
+function playRound(humanPlay,computerPlay) {
+    if (humanPlay === computerPlay) return "It's a tie!";
+    if (
+        (humanPlay === "rock" && computerPlay === "scissors") ||
+        (humanPlay === "paper" && computerPlay === "rock") ||
+        (humanPlay === "scissors" && computerPlay === "paper")
+    ) {
+        humanScore++;
+        return "Player Wins!";
+    } else {
+        computerScore++;
+        return "Computer Wins!"
+    }       
+}
+
+console.log(playRound(humanPlay, computerPlay));
