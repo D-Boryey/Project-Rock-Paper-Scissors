@@ -3,6 +3,7 @@ const max = 1;
 let humanScore = 0;
 let computerScore = 0;
 let humanPlay;
+let computerPlay;
 
 function PlayGame() {
         function getComputerChoice(min, max) {
@@ -12,8 +13,6 @@ function PlayGame() {
         }
 
         const ComputerChoice = getComputerChoice(min, max);
-
-        let computerPlay;
 
         if (ComputerChoice < 0) {
             computerPlay = "rock";
@@ -44,20 +43,35 @@ function PlayGame() {
         console.log("The game is a tie!");
     } else if (humanScore > computerScore) {
         console.log("Player Won the Game!");
-    } else console.log("Computer Won the Game!");    
+    } else console.log("Computer Won the Game!"); 
+
+    if (humanScore === 5) {
+        document.querySelector("#gameResult").textContent = ("Player Won!");
+    } else if (computerScore === 5) {
+        document.querySelector("#gameResult").textContent = ("Computer Won!");
+    }
+    
+    document.querySelector("#gameRound").textContent = ("You played: " + humanPlay + " and Computer played: " + computerPlay);
+    document.querySelector("#humanScore").textContent = ("Player Points: " + humanScore);
+    document.querySelector("#computerScore").textContent = ("Computer Points: " + computerScore);
 }
 
-    document.querySelector("#rock").addEventListener("click", () => {
-        humanPlay = "rock"
-        PlayGame();
-    });
+document.querySelector("#rock").addEventListener("click", () => {
+    humanPlay = "rock"
+    PlayGame();
+});
 
-     document.querySelector("#paper").addEventListener("click", () => {
-        humanPlay = "paper"
-        PlayGame();
-    });
+    document.querySelector("#paper").addEventListener("click", () => {
+    humanPlay = "paper"
+    PlayGame();
+});
 
-     document.querySelector("#scissors").addEventListener("click", () => {
-        humanPlay = "scissors"
-        PlayGame();
-    });
+    document.querySelector("#scissors").addEventListener("click", () => {
+    humanPlay = "scissors"
+    PlayGame();
+});
+
+
+
+
+    
