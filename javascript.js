@@ -2,9 +2,9 @@ const min = -1;
 const max = 1;
 let humanScore = 0;
 let computerScore = 0;
+let humanPlay;
 
 function PlayGame() {
-    for (let i = 0; i<=4; i++) {
         function getComputerChoice(min, max) {
         const minCeiled = Math.ceil(min);
         const maxFloored = Math.floor(max);
@@ -23,13 +23,6 @@ function PlayGame() {
             computerPlay = "scissors";
         }
 
-        function getHumanChoice() {
-            let humanPlay = window.prompt("Write your play: Rock, Paper or Scissors", "");
-            return humanPlay.toLowerCase();
-        }
-
-        let humanPlay = getHumanChoice();
-
         function playRound(humanPlay,computerPlay) {
             if (humanPlay === computerPlay) return "It's a tie!";
             if (
@@ -45,7 +38,7 @@ function PlayGame() {
             }       
         }
         console.log(playRound(humanPlay, computerPlay));
-    }
+    
     console.log("Player Points: " + humanScore + "  Computer Points: " + computerScore);
     if (humanScore === computerScore) {
         console.log("The game is a tie!");
@@ -54,5 +47,17 @@ function PlayGame() {
     } else console.log("Computer Won the Game!");    
 }
 
-console.log(PlayGame());
+    document.querySelector("#rock").addEventListener("click", () => {
+        humanPlay = "rock"
+        PlayGame();
+    });
 
+     document.querySelector("#paper").addEventListener("click", () => {
+        humanPlay = "paper"
+        PlayGame();
+    });
+
+     document.querySelector("#scissors").addEventListener("click", () => {
+        humanPlay = "scissors"
+        PlayGame();
+    });
