@@ -4,6 +4,11 @@ let humanScore = 0;
 let computerScore = 0;
 let humanPlay;
 let computerPlay;
+let tie = 0;
+let win = 0;
+let loss = 0;
+let result = "";
+let resultSubtext = "";
 
 function PlayGame() {
         function getComputerChoice(min, max) {
@@ -22,38 +27,79 @@ function PlayGame() {
             computerPlay = "scissors";
         }
 
+        function resetChoiceClasses() {
+        const pChoice = document.querySelector("#p-choice");
+        const cChoice = document.querySelector("#c-choice");
+        const scoreboard = document.querySelector(".scoreboard");
+        const h1 = document.querySelector(".h1");
+        pChoice.classList.remove("tie", "p-win", "p-loss");
+        cChoice.classList.remove("tie", "c-win", "c-loss");
+        scoreboard.classList.remove("tie", "scoreboard-win", "scoreboard-loss");
+        h1.classList.remove("tie", "h1-win", "h1-loss");
+        }
+
         function playRound(humanPlay,computerPlay) {
-            if (humanPlay === computerPlay) return "It's a tie!";
+            resetChoiceClasses();
+
+            if (humanPlay === computerPlay) {
+                tie++; 
+                document.querySelector("#c-choice").classList.toggle("tie");
+                document.querySelector("#p-choice").classList.toggle("tie");
+                document.querySelector(".scoreboard").classList.toggle("tie");
+                return {
+                    result: ("It's a tie!"),
+                    resultSubtext: ("Both played the Same")
+                }
+            }
             if (
                 (humanPlay === "rock" && computerPlay === "scissors") ||
                 (humanPlay === "paper" && computerPlay === "rock") ||
                 (humanPlay === "scissors" && computerPlay === "paper")
             ) {
                 humanScore++;
-                return "Player Wins! ";
+                win++;
+                document.querySelector("#c-choice").classList.toggle("c-loss");
+                document.querySelector("#p-choice").classList.toggle("p-win");
+                document.querySelector(".scoreboard").classList.toggle("scoreboard-win");
+                document.querySelector(".h1").classList.toggle("h1-win");
+                return { 
+                    result: ("Player Won!"),
+                    resultSubtext: (humanPlay + " beats " + computerPlay)
+                }
             } else {
                 computerScore++;
-                return "Computer Wins!"
+                loss++;
+                document.querySelector("#c-choice").classList.toggle("c-win");
+                document.querySelector("#p-choice").classList.toggle("p-loss");
+                document.querySelector(".scoreboard").classList.toggle("scoreboard-loss");
+                document.querySelector(".h1").classList.toggle("h1-loss");
+                return {
+                    result: ("Computer Won!"),
+                    resultSubtext: (computerPlay + " beats " + humanPlay)
+                }
             }       
         }
-        console.log(playRound(humanPlay, computerPlay));
+        const roundResult = playRound(humanPlay, computerPlay);
+        result = roundResult.result;
+        resultSubtext = roundResult.resultSubtext;
     
-    console.log("Player Points: " + humanScore + "  Computer Points: " + computerScore);
-    if (humanScore === computerScore) {
-        console.log("The game is a tie!");
-    } else if (humanScore > computerScore) {
-        console.log("Player Won the Game!");
-    } else console.log("Computer Won the Game!"); 
+    if (humanPlay === "rock") {document.querySelector("#p-choice").textContent = ("🪨");}
+    if (humanPlay === "paper") {document.querySelector("#p-choice").textContent = ("📄");}
+    if (humanPlay === "scissors") {document.querySelector("#p-choice").textContent = ("✂️");}
 
-    if (humanScore === 5) {
-        document.querySelector("#gameResult").textContent = ("Player Won!");
-    } else if (computerScore === 5) {
-        document.querySelector("#gameResult").textContent = ("Computer Won!");
-    }
-    
-    document.querySelector("#gameRound").textContent = ("You played: " + humanPlay + " and Computer played: " + computerPlay);
-    document.querySelector("#humanScore").textContent = ("Player Points: " + humanScore);
-    document.querySelector("#computerScore").textContent = ("Computer Points: " + computerScore);
+    if (computerPlay === "rock") {document.querySelector("#c-choice").textContent = ("🪨");}
+    if (computerPlay === "paper") {document.querySelector("#c-choice").textContent = ("📄");}
+    if (computerPlay === "scissors") {document.querySelector("#c-choice").textContent = ("✂️");}
+
+    document.querySelector("#p-score").textContent = (humanScore);
+    document.querySelector("#c-score").textContent = (computerScore);
+
+    document.querySelector("#stat-win").textContent = (win + " wins");
+    document.querySelector("#stat-draw").textContent = (tie + " draws");
+    document.querySelector("#stat-loss").textContent = (loss + " losses");
+
+    document.querySelector("#result-subtext").textContent = (resultSubtext);
+    document.querySelector("#result-text").textContent = (result);
 }
 
 document.querySelector("#rock").addEventListener("click", () => {
@@ -70,7 +116,6 @@ document.querySelector("#rock").addEventListener("click", () => {
     humanPlay = "scissors"
     PlayGame();
 });
-
 
 
 

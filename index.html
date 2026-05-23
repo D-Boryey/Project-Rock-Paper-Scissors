@@ -3,17 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
     <title>Rock Paper Scissors Game</title>
+    <link rel="stylesheet" href="./style.css">
+    
 </head>
 <body>
-    <button id="rock">Rock</button>
-    <button id="paper">Paper</button>
-    <button id="scissors">Scissors</button>
-    <div id="gameRound"></div>
-    <div id="Points"></div>
-    <div id="humanScore"></div>
-    <div id="computerScore"></div>
-    <div id="gameResult"></div>
+    <h1 class="h1">Rock Paper Scissors</h1>
+
+    <div class="ui">
+
+        <div class="scoreboard">
+            <div class="playerCard">
+                <div class="playerLabel">Player</div>
+                <div class="playerName">Dmytro</div>
+                <div class="playerScore" id="p-score">0</div>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="computerCard">
+                <div class="computerLabel">Computer</div>
+                <div class="computerName">Watson</div>
+                <div class="computerScore" id="c-score">0</div>
+            </div>
+
+        </div>
+
+        <div class="match">
+
+            <div class="side">
+                <div class="side-label">You Played</div>
+                <div id="p-choice">🤜</div>
+            </div>
+
+            <div class="result-box">
+                <div class="result-text" id="result-text">-</div>
+                <div class="result-subtext" id="result-subtext">Make your choice</div>
+            </div>
+
+            <div class="side">
+                <div class="side-label">Watson Played</div>
+                <div id="c-choice">🤜</div>
+            </div>
+
+        </div>
+
+        <div class="choice-label">Select your play</div>
+
+        <div class="play-options">
+
+            <button class="choice-button" id="rock">
+                <span class="emoji">🪨</span>
+                <span class="label">Rock</span>
+            </button>
+
+            <button class="choice-button" id="paper">
+                <span class="emoji">📄</span>
+                <span class="label">Paper</span>
+            </button>
+
+            <button class="choice-button" id="scissors">
+                <span class="emoji">✂️</span>
+                <span class="label">Scissors</span>
+            </button>
+
+        </div>
+
+        <div class="status-row">
+
+            <div class="stat">
+                <div class="stat-dot dot-win"></div>
+                <span id="stat-win">0 wins</span>
+            </div>
+
+            <div class="stat">
+                <div class="stat-dot dot-draw"></div>
+                <span id="stat-draw">0 draws</span>
+            </div>
+
+            <div class="stat">
+                <div class="stat-dot dot-loss"></div>
+                <span id="stat-loss">0 losses</span>
+            </div>
+            
+        </div>
+
+    </div>
 
     <script src="javascript.js"></script>
 </body>
