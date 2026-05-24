@@ -1,5 +1,6 @@
 body {
   font-family: "Audiowide", sans-serif;
+  margin: 0;
 }
 
 h1 {
@@ -101,7 +102,7 @@ h1 {
     display: flex;
     justify-content: center;
     font-size: 25px;
-    margin: 50px 0px;
+    padding: 50px 0px;
 }
 
 .play-options {
@@ -162,4 +163,26 @@ h1 {
 .h1-win {
     background-color: #65a767;
     border: 3px solid darkgreen;
+}
+
+#restart {
+    border-radius: 10px;
+    border: 3px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    padding: 10px;
+}
+
+#restart:hover {
+    background-color: #d0f7c8;
+    border: 3px solid darkgreen;
+    scale: 110%;
+}
+
+.restart {
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
 }
