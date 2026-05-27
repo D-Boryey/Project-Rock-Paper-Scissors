@@ -117,6 +117,38 @@ document.querySelector("#rock").addEventListener("click", () => {
     PlayGame();
 });
 
+function resetGame() {
 
+    humanScore = 0;
+    computerScore = 0;
+    win = 0;
+    loss = 0;
+    tie = 0;
+    result = "";
+    resultSubtext = "";
 
-    
+    document.querySelector("#p-score").textContent = "0";
+    document.querySelector("#c-score").textContent = "0";
+
+    document.querySelector("#stat-win").textContent = "0 wins";
+    document.querySelector("#stat-draw").textContent = "0 draws";
+    document.querySelector("#stat-loss").textContent = "0 losses";
+
+    document.querySelector("#result-text").textContent = "-";
+    document.querySelector("#result-subtext").textContent = "Make your choice";
+
+    document.querySelector("#p-choice").textContent = "🤜";
+    document.querySelector("#c-choice").textContent = "🤜";
+
+    const pChoice = document.querySelector("#p-choice");
+    const cChoice = document.querySelector("#c-choice");
+    const scoreboard = document.querySelector(".scoreboard");
+    const h1 = document.querySelector(".h1");
+
+    pChoice.classList.remove("tie", "p-win", "p-loss");
+    cChoice.classList.remove("tie", "c-win", "c-loss");
+    scoreboard.classList.remove("tie", "scoreboard-win", "scoreboard-loss");
+    h1.classList.remove("tie", "h1-win", "h1-loss");
+}
+
+document.querySelector(".restart").addEventListener("click", resetGame);
